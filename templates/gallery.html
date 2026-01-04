@@ -1,0 +1,153 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="gallery-hero">
+    <div class="container">
+        <div class="gallery-header animate-on-scroll">
+            <h1 class="section-title">Project <span class="highlight">Gallery</span></h1>
+            <p class="section-subtitle">Kumpulan karya dan project yang telah saya selesaikan</p>
+        </div>
+        
+        <div class="gallery-filters animate-on-scroll">
+            <button class="filter-btn active" data-filter="all">Semua</button>
+            <button class="filter-btn" data-filter="web">Web Development</button>
+            <button class="filter-btn" data-filter="mobile">Mobile Apps</button>
+            <button class="filter-btn" data-filter="design">UI/UX Design</button>
+            <button class="filter-btn" data-filter="other">Lainnya</button>
+        </div>
+    </div>
+</section>
+
+<section class="gallery-section">
+    <div class="container">
+        <div class="gallery-grid">
+            {% for item in gallery_items %}
+            <div class="gallery-card animate-on-scroll" data-category="{{ item.category|lower }}">
+                <div class="card-image">
+                    <img src="{{ item.image_url }}" alt="{{ item.title }}">
+                    <div class="card-overlay">
+                        <div class="overlay-content">
+                            <h3>{{ item.title }}</h3>
+                            <p>{{ item.description }}</p>
+                            <div class="card-tags">
+                                <span class="tag">{{ item.category }}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <h3>{{ item.title }}</h3>
+                    <p>{{ item.description }}</p>
+                    <div class="card-footer">
+                        <span class="card-category">{{ item.category }}</span>
+                        <button class="card-btn view-project" data-id="{{ item.id }}">
+                            <i class="fas fa-eye"></i> View
+                        </button>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Modal untuk detail project -->
+<div id="projectModal" class="modal">
+    <div class="modal-content">
+        <span class="close-modal">&times;</span>
+        <div class="modal-body">
+            <!-- Konten akan diisi dengan JavaScript -->
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // Filter gallery
+    document.addEventListener('DOMContentLoaded', function() {
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const galleryCards = document.querySelectorAll('.gallery-card');
+        
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                // Update active button
+                filterBtns.forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                
+                const filter = this.getAttribute('data-filter');
+                
+                // Filter gallery cards
+                galleryCards.forEach(card => {
+                    if (filter === 'all' || card.getAttribute('data-category') === filter) {
+                        card.style.display = 'block';
+                        setTimeout(() => {
+                            card.style.opacity = '1';
+                            card.style.transform = 'translateY(0)';
+                        }, 10);
+                    } else {
+                        card.style.opacity = '0';
+                        card.style.transform = 'translateY(20px)';
+                        setTimeout(() => {
+                            card.style.display = 'none';
+                        }, 300);
+                    }
+                });
+            });
+        });
+        
+        // Modal untuk detail project
+        const modal = document.getElementById('projectModal');
+        const closeModal = document.querySelector('.close-modal');
+        const viewProjectBtns = document.querySelectorAll('.view-project');
+        
+        viewProjectBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                const card = this.closest('.gallery-card');
+                const title = card.querySelector('h3').textContent;
+                const description = card.querySelector('p').textContent;
+                const category = card.querySelector('.card-category').textContent;
+                const imageSrc = card.querySelector('img').getAttribute('src');
+                
+                const modalBody = modal.querySelector('.modal-body');
+                modalBody.innerHTML = `
+                    <div class="modal-image">
+                        <img src="${imageSrc}" alt="${title}">
+                    </div>
+                    <div class="modal-details">
+                        <h2>${title}</h2>
+                        <div class="modal-category">${category}</div>
+                        <p>${description}</p>
+                        <p>Ini adalah project yang dikembangkan dengan teknologi modern. Fitur-fitur yang diterapkan:</p>
+                        <ul>
+                            <li>Responsive Design</li>
+                            <li>Clean Code Architecture</li>
+                            <li>High Security Standards</li>
+                            <li>Optimized Performance</li>
+                        </ul>
+                        <div class="modal-actions">
+                            <button class="btn btn-primary">Live Demo</button>
+                            <button class="btn btn-secondary">Source Code</button>
+                        </div>
+                    </div>
+                `;
+                
+                modal.style.display = 'block';
+                document.body.style.overflow = 'hidden';
+            });
+        });
+        
+        closeModal.addEventListener('click', function() {
+            modal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        });
+        
+        window.addEventListener('click', function(e) {
+            if (e.target === modal) {
+                modal.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+        });
+    });
+</script>
+{% endblock %}

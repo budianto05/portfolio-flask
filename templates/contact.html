@@ -1,0 +1,256 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="contact-hero">
+    <div class="container">
+        <div class="contact-header animate-on-scroll">
+            <h1 class="section-title">Hubungi <span class="highlight">Saya</span></h1>
+            <p class="section-subtitle">Mari berkolaborasi untuk project Anda selanjutnya</p>
+        </div>
+        
+        <div class="contact-container">
+            <div class="contact-info animate-on-scroll">
+                <div class="info-card">
+                    <div class="info-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <h3>Lokasi</h3>
+                    <p>Kota Anda, Negara</p>
+                </div>
+                
+                <div class="info-card">
+                    <div class="info-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <h3>Email</h3>
+                    <p>email@example.com</p>
+                </div>
+                
+                <div class="info-card">
+                    <div class="info-icon">
+                        <i class="fas fa-phone"></i>
+                    </div>
+                    <h3>Telepon</h3>
+                    <p>+62 812 3456 7890</p>
+                </div>
+                
+                <div class="info-card">
+                    <div class="info-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h3>Jam Kerja</h3>
+                    <p>Senin - Jumat: 9:00 - 17:00</p>
+                </div>
+            </div>
+            
+            <div class="contact-form-container animate-on-scroll">
+                <div class="form-header">
+                    <h2>Kirim Pesan</h2>
+                    <p>Isi form berikut untuk menghubungi saya</p>
+                </div>
+                
+                <form method="POST" action="{{ url_for('contact') }}" class="contact-form" id="contactForm">
+                    {{ form.hidden_tag() }}
+                    
+                    <div class="form-group">
+                        <label for="{{ form.name.id }}">{{ form.name.label.text }} <span class="required">*</span></label>
+                        <div class="input-group">
+                            <i class="fas fa-user input-icon"></i>
+                            {{ form.name(class="form-control", placeholder="Masukkan nama lengkap Anda") }}
+                        </div>
+                        {% if form.name.errors %}
+                            <div class="error-message">{{ form.name.errors[0] }}</div>
+                        {% endif %}
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="{{ form.email.id }}">{{ form.email.label.text }} <span class="required">*</span></label>
+                        <div class="input-group">
+                            <i class="fas fa-envelope input-icon"></i>
+                            {{ form.email(class="form-control", placeholder="email@example.com") }}
+                        </div>
+                        {% if form.email.errors %}
+                            <div class="error-message">{{ form.email.errors[0] }}</div>
+                        {% endif %}
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="{{ form.subject.id }}">{{ form.subject.label.text }} <span class="required">*</span></label>
+                        <div class="input-group">
+                            <i class="fas fa-tag input-icon"></i>
+                            {{ form.subject(class="form-control", placeholder="Subjek pesan Anda") }}
+                        </div>
+                        {% if form.subject.errors %}
+                            <div class="error-message">{{ form.subject.errors[0] }}</div>
+                        {% endif %}
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="{{ form.message.id }}">{{ form.message.label.text }} <span class="required">*</span></label>
+                        <div class="input-group">
+                            <i class="fas fa-comment input-icon"></i>
+                            {{ form.message(class="form-control", rows="5", placeholder="Tulis pesan Anda di sini...") }}
+                        </div>
+                        {% if form.message.errors %}
+                            <div class="error-message">{{ form.message.errors[0] }}</div>
+                        {% endif %}
+                    </div>
+                    
+                    <div class="form-group">
+                        <div class="captcha-container">
+                            <label for="captcha">Verifikasi Anda Bukan Robot <span class="required">*</span></label>
+                            <div class="captcha-box">
+                                <span id="captchaText">12345</span>
+                                <button type="button" id="refreshCaptcha" class="captcha-refresh">
+                                    <i class="fas fa-redo"></i>
+                                </button>
+                            </div>
+                            <input type="text" id="captchaInput" class="form-control" placeholder="Masukkan kode di atas" required>
+                            <div class="error-message" id="captchaError"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group checkbox-group">
+                        <input type="checkbox" id="privacyPolicy" required>
+                        <label for="privacyPolicy">Saya setuju dengan <a href="#" id="privacyLink">Kebijakan Privasi</a></label>
+                    </div>
+                    
+                    <div class="form-group">
+                        {{ form.submit(class="btn btn-primary btn-submit") }}
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Modal untuk kebijakan privasi -->
+<div id="privacyModal" class="modal">
+    <div class="modal-content modal-lg">
+        <span class="close-modal">&times;</span>
+        <div class="modal-body">
+            <h2>Kebijakan Privasi</h2>
+            <div class="privacy-content">
+                <p>Data yang Anda kirim melalui form kontak akan digunakan hanya untuk tujuan menghubungi Anda kembali. Kami tidak akan membagikan data Anda kepada pihak ketiga tanpa izin Anda.</p>
+                
+                <h3>Data yang Kami Kumpulkan</h3>
+                <ul>
+                    <li>Nama lengkap</li>
+                    <li>Alamat email</li>
+                    <li>Pesan yang dikirim</li>
+                    <li>Waktu pengiriman</li>
+                    <li>Alamat IP (untuk keamanan)</li>
+                </ul>
+                
+                <h3>Penggunaan Data</h3>
+                <p>Data digunakan hanya untuk:</p>
+                <ul>
+                    <li>Membalas pesan Anda</li>
+                    <li>Meningkatkan layanan kami</li>
+                    <li>Keamanan dan pencegahan spam</li>
+                </ul>
+                
+                <h3>Perlindungan Data</h3>
+                <p>Data Anda dilindungi dengan:</p>
+                <ul>
+                    <li>Enkripsi database</li>
+                    <li>Sanitasi input</li>
+                    <li>Rate limiting</li>
+                    <li>Proteksi CSRF</li>
+                </ul>
+                
+                <p>Dengan mengirimkan form, Anda menyetujui kebijakan privasi ini.</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Generate CAPTCHA
+        function generateCaptcha() {
+            const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789';
+            let captcha = '';
+            for (let i = 0; i < 5; i++) {
+                captcha += chars.charAt(Math.floor(Math.random() * chars.length));
+            }
+            document.getElementById('captchaText').textContent = captcha;
+            return captcha;
+        }
+        
+        let currentCaptcha = generateCaptcha();
+        
+        // Refresh CAPTCHA
+        document.getElementById('refreshCaptcha').addEventListener('click', function() {
+            currentCaptcha = generateCaptcha();
+            document.getElementById('captchaInput').value = '';
+        });
+        
+        // Validasi form
+        const contactForm = document.getElementById('contactForm');
+        const captchaInput = document.getElementById('captchaInput');
+        const captchaError = document.getElementById('captchaError');
+        
+        contactForm.addEventListener('submit', function(e) {
+            // Validasi CAPTCHA
+            if (captchaInput.value.toUpperCase() !== currentCaptcha.toUpperCase()) {
+                e.preventDefault();
+                captchaError.textContent = 'Kode CAPTCHA tidak sesuai';
+                captchaInput.style.borderColor = '#ff4757';
+                generateCaptcha(); // Generate new CAPTCHA
+                captchaInput.value = '';
+                captchaInput.focus();
+            } else {
+                captchaError.textContent = '';
+                captchaInput.style.borderColor = '#ddd';
+            }
+            
+            // Validasi checkbox
+            const privacyCheckbox = document.getElementById('privacyPolicy');
+            if (!privacyCheckbox.checked) {
+                e.preventDefault();
+                alert('Anda harus menyetujui kebijakan privasi sebelum mengirim pesan.');
+            }
+        });
+        
+        // Modal untuk kebijakan privasi
+        const privacyModal = document.getElementById('privacyModal');
+        const privacyLink = document.getElementById('privacyLink');
+        const closeModal = privacyModal.querySelector('.close-modal');
+        
+        privacyLink.addEventListener('click', function(e) {
+            e.preventDefault();
+            privacyModal.style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        });
+        
+        closeModal.addEventListener('click', function() {
+            privacyModal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        });
+        
+        window.addEventListener('click', function(e) {
+            if (e.target === privacyModal) {
+                privacyModal.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+        });
+        
+        // Animasi untuk form input
+        const formInputs = document.querySelectorAll('.form-control');
+        formInputs.forEach(input => {
+            input.addEventListener('focus', function() {
+                this.parentElement.classList.add('focused');
+            });
+            
+            input.addEventListener('blur', function() {
+                if (!this.value) {
+                    this.parentElement.classList.remove('focused');
+                }
+            });
+        });
+    });
+</script>
+{% endblock %}

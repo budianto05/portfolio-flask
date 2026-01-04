@@ -1,0 +1,162 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="about-hero">
+    <div class="container">
+        <div class="about-header animate-on-scroll">
+            <h1 class="section-title">Tentang <span class="highlight">Saya</span></h1>
+            <p class="section-subtitle">Mari berkenalan lebih dalam</p>
+        </div>
+        
+        <div class="about-content">
+            <div class="about-image animate-on-scroll">
+                <div class="image-wrapper">
+                    <img src="https://via.placeholder.com/400x500" alt="Foto Profil" class="profile-photo">
+                    <div class="image-overlay">
+                        <div class="overlay-text">
+                            <h3>Developer & Designer</h3>
+                            <p>3+ Tahun Pengalaman</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="about-text animate-on-scroll">
+                <h2>Halo! Saya <span class="highlight">Nama Anda</span></h2>
+                <p>Saya seorang Full Stack Developer dengan passion membuat aplikasi web yang indah, fungsional, dan aman. Saya telah berkecimpung dalam dunia pengembangan web selama lebih dari 3 tahun.</p>
+                
+                <div class="about-details">
+                    <div class="detail-item">
+                        <i class="fas fa-user"></i>
+                        <div>
+                            <h4>Nama Lengkap</h4>
+                            <p>Nama Anda</p>
+                        </div>
+                    </div>
+                    
+                    <div class="detail-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <h4>Lokasi</h4>
+                            <p>Kota Anda, Negara</p>
+                        </div>
+                    </div>
+                    
+                    <div class="detail-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <h4>Email</h4>
+                            <p>email@example.com</p>
+                        </div>
+                    </div>
+                    
+                    <div class="detail-item">
+                        <i class="fas fa-briefcase"></i>
+                        <div>
+                            <h4>Status</h4>
+                            <p>Available for Projects</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="about-buttons">
+                    <a href="{{ url_for('contact') }}" class="btn btn-primary">Hubungi Saya</a>
+                    <a href="#" class="btn btn-secondary" id="downloadCV">Download CV</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="skills-section">
+    <div class="container">
+        <h2 class="section-title">Keahlian <span class="highlight">Saya</span></h2>
+        
+        <div class="skills-container">
+            {% for skill in skills %}
+            <div class="skill-item animate-on-scroll">
+                <div class="skill-header">
+                    <span class="skill-name">{{ skill.name }}</span>
+                    <span class="skill-percentage">{{ skill.level }}%</span>
+                </div>
+                <div class="skill-bar">
+                    <div class="skill-progress" data-width="{{ skill.level }}"></div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="timeline-section">
+    <div class="container">
+        <h2 class="section-title">Pengalaman & <span class="highlight">Pendidikan</span></h2>
+        
+        <div class="timeline">
+            <div class="timeline-item animate-on-scroll">
+                <div class="timeline-date">2022 - Sekarang</div>
+                <div class="timeline-content">
+                    <h3>Full Stack Developer</h3>
+                    <h4>Perusahaan Teknologi</h4>
+                    <p>Mengembangkan aplikasi web dengan Python, Flask, dan JavaScript. Bertanggung jawab atas keamanan dan performa aplikasi.</p>
+                </div>
+            </div>
+            
+            <div class="timeline-item animate-on-scroll">
+                <div class="timeline-date">2020 - 2022</div>
+                <div class="timeline-content">
+                    <h3>Web Developer</h3>
+                    <h4>Startup Digital</h4>
+                    <p>Membuat berbagai website dan aplikasi web untuk klien dari berbagai industri.</p>
+                </div>
+            </div>
+            
+            <div class="timeline-item animate-on-scroll">
+                <div class="timeline-date">2016 - 2020</div>
+                <div class="timeline-content">
+                    <h3>Sarjana Teknik Informatika</h3>
+                    <h4>Universitas Terkemuka</h4>
+                    <p>Lulus dengan predikat cumlaude. Fokus pada pengembangan web dan keamanan siber.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // Animasi skill bar
+    document.addEventListener('DOMContentLoaded', function() {
+        const skillProgresses = document.querySelectorAll('.skill-progress');
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const progress = entry.target;
+                    const width = progress.getAttribute('data-width');
+                    
+                    // Reset width to 0
+                    progress.style.width = '0%';
+                    
+                    // Animate to target width
+                    setTimeout(() => {
+                        progress.style.width = width + '%';
+                        progress.style.transition = 'width 1.5s ease-in-out';
+                    }, 300);
+                    
+                    observer.unobserve(progress);
+                }
+            });
+        }, { threshold: 0.5 });
+        
+        skillProgresses.forEach(progress => observer.observe(progress));
+        
+        // Download CV button
+        document.getElementById('downloadCV').addEventListener('click', function(e) {
+            e.preventDefault();
+            alert('Fitur download CV akan tersedia segera!');
+        });
+    });
+</script>
+{% endblock %}

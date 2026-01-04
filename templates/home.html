@@ -1,0 +1,152 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero-section">
+    <div class="container">
+        <div class="hero-content">
+            <div class="hero-text animate-on-scroll">
+                <h1 class="typing-animation">Halo, Saya <span class="highlight">Developer</span></h1>
+                <p class="subtitle">Membuat aplikasi web yang <span class="text-rotate">responsif, aman, modern, kreatif</span></p>
+                <p>Portfolio ini dibuat dengan Flask, dilengkapi keamanan tinggi dan animasi smooth.</p>
+                <div class="hero-buttons">
+                    <a href="{{ url_for('gallery') }}" class="btn btn-primary">Lihat Project Saya</a>
+                    <a href="{{ url_for('contact') }}" class="btn btn-secondary">Hubungi Saya</a>
+                </div>
+            </div>
+            
+            <div class="hero-image animate-on-scroll">
+                <div class="image-container">
+                    <div class="floating-shapes">
+                        <div class="shape shape-1"></div>
+                        <div class="shape shape-2"></div>
+                        <div class="shape shape-3"></div>
+                    </div>
+                    <img src="https://via.placeholder.com/400x400" alt="Foto Profil" class="profile-img">
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="features-section">
+    <div class="container">
+        <h2 class="section-title">Mengapa Portfolio Ini <span class="highlight">Spesial</span></h2>
+        <div class="features-grid">
+            <div class="feature-card animate-on-scroll">
+                <div class="feature-icon">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <h3>Keamanan Tinggi</h3>
+                <p>Dilengkapi proteksi CSRF, rate limiting, sanitasi input, dan header keamanan.</p>
+            </div>
+            
+            <div class="feature-card animate-on-scroll">
+                <div class="feature-icon">
+                    <i class="fas fa-mobile-alt"></i>
+                </div>
+                <h3>Responsif Penuh</h3>
+                <p>Tampilan optimal di semua perangkat: desktop, tablet, dan smartphone.</p>
+            </div>
+            
+            <div class="feature-card animate-on-scroll">
+                <div class="feature-icon">
+                    <i class="fas fa-bolt"></i>
+                </div>
+                <h3>Animasi Smooth</h3>
+                <p>Transisi dan animasi yang halus untuk pengalaman pengguna terbaik.</p>
+            </div>
+            
+            <div class="feature-card animate-on-scroll">
+                <div class="feature-icon">
+                    <i class="fas fa-database"></i>
+                </div>
+                <h3>Database SQLite</h3>
+                <p>Form kontak terhubung langsung ke database dengan validasi lengkap.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="stats-section">
+    <div class="container">
+        <div class="stats-grid">
+            <div class="stat-item animate-on-scroll">
+                <i class="fas fa-code"></i>
+                <div class="stat-number" data-count="50">0</div>
+                <div class="stat-label">Project Selesai</div>
+            </div>
+            
+            <div class="stat-item animate-on-scroll">
+                <i class="fas fa-users"></i>
+                <div class="stat-number" data-count="100">0</div>
+                <div class="stat-label">Klien Puas</div>
+            </div>
+            
+            <div class="stat-item animate-on-scroll">
+                <i class="fas fa-clock"></i>
+                <div class="stat-number" data-count="3">0</div>
+                <div class="stat-label">Tahun Pengalaman</div>
+            </div>
+            
+            <div class="stat-item animate-on-scroll">
+                <i class="fas fa-award"></i>
+                <div class="stat-number" data-count="15">0</div>
+                <div class="stat-label">Penghargaan</div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // Animasi untuk teks berjalan
+    const textRotate = document.querySelector('.text-rotate');
+    const texts = ['responsif', 'aman', 'modern', 'kreatif'];
+    let currentIndex = 0;
+    
+    function rotateText() {
+        textRotate.style.opacity = '0';
+        
+        setTimeout(() => {
+            currentIndex = (currentIndex + 1) % texts.length;
+            textRotate.textContent = texts[currentIndex];
+            textRotate.style.opacity = '1';
+        }, 500);
+    }
+    
+    // Mulai rotasi teks
+    setInterval(rotateText, 3000);
+    
+    // Animasi counter untuk stats
+    document.addEventListener('DOMContentLoaded', function() {
+        const statNumbers = document.querySelectorAll('.stat-number');
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const statNumber = entry.target;
+                    const target = parseInt(statNumber.getAttribute('data-count'));
+                    const duration = 2000; // 2 detik
+                    const increment = target / (duration / 16); // 60fps
+                    let current = 0;
+                    
+                    const timer = setInterval(() => {
+                        current += increment;
+                        if (current >= target) {
+                            statNumber.textContent = target;
+                            clearInterval(timer);
+                        } else {
+                            statNumber.textContent = Math.floor(current);
+                        }
+                    }, 16);
+                    
+                    observer.unobserve(statNumber);
+                }
+            });
+        }, { threshold: 0.5 });
+        
+        statNumbers.forEach(stat => observer.observe(stat));
+    });
+</script>
+{% endblock %}
